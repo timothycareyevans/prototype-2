@@ -7,6 +7,7 @@
   --muted: #b5ac97;
   --line: rgba(255, 255, 255, 0.1);
   --violet: #4b00ff;
+  --magenta: #ec008c;
   --violet-hover: #3900c4;
   --lime: #ccff00;
   --lime-hover: #b7e600;
@@ -170,29 +171,48 @@ a {
   display: flex;
   gap: 0;
   width: max-content;
-  animation: tickerScroll 28s linear infinite;
+  white-space: nowrap;
+  will-change: transform;
+  animation: tickerScroll 30s linear infinite;
 }
 
 .ticker-item {
-  padding: 12px 16px;
-  font-family: "Bruno Ace", sans-serif;
-  font-size: clamp(16px, 2vw, 22px);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(22px, 3.5vw, 36px);
   letter-spacing: 0.08em;
-  color: #ffffff;
+  color: rgba(188, 168, 255, 0.85);
 }
 
-.ticker-item::after {
-  content: " ✦";
+.ticker-item:nth-child(odd) .ticker-word {
   color: var(--lime);
 }
 
+.ticker-item:nth-child(even) .ticker-word {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 0, 140, 0.65);
+}
+
+.ticker-sep {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff6a00;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.ticker-arrow {
+  font-size: 0.7em;
+  opacity: 0.7;
+}
+
 @keyframes tickerScroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
 }
 
 .hero-slab,
@@ -227,6 +247,11 @@ a {
   margin-top: 18px;
 }
 
+.hero-slab,
+.about-band {
+  margin-top: 0;
+}
+
 .about-banner-video {
   display: block;
   width: 100%;
@@ -248,9 +273,7 @@ a {
   align-items: stretch;
   justify-content: stretch;
   padding: 28px;
-  background:
-    radial-gradient(circle at top right, rgba(75, 0, 255, 0.35), transparent 36%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  background: #0a0a0a;
 }
 
 .visual-card {
@@ -912,6 +935,11 @@ a {
   color: #111111;
 }
 
+.pricing-button-magenta {
+  background: rgb(176, 48, 96);
+  color: #ffffff;
+}
+
 .site-footer {
   margin-top: 56px;
   padding: 28px 0 0;
@@ -1145,7 +1173,7 @@ a {
   }
 
   .ticker-item {
-    font-size: 14px;
+    font-size: clamp(18px, 7vw, 28px);
   }
 }
 
